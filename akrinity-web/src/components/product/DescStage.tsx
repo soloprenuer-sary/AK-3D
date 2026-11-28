@@ -128,6 +128,12 @@ export function DescStage({ blocks, pictures }: { blocks: DescBlock[]; pictures:
 
   const index = Math.min(active, Math.max(0, count - 1));
   const hasSide = count > 0;
+  // Large slides download as they come up (the current one and the next), not all at once.
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0, 1]));
+  const upNext = count > 0 ? (index + 1) % count : 0;
+  if (count > 0 && !(seen.has(index) && seen.has(upNext))) {
+    setSeen(new Set(seen).add(index).add(upNext));
+  }
 
   if (!hasSide) {
     return (
@@ -169,22 +175,24 @@ export function DescStage({ blocks, pictures }: { blocks: DescBlock[]; pictures:
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {shown.map((p, i) => (
-            <Pic
-              key={p.src}
-              className={i === index ? 'dg-slide on' : 'dg-slide'}
-              src={p.src}
-              alt={i === index ? p.alt || p.caption : ''}
-              aria-hidden={i === index ? undefined : true}
-              sizes="(max-width: 959px) 100vw, 560px"
-              widths={[384, 640, 828, 1080]}
-              onLoad={(e) => {
-                const im = e.currentTarget;
-                if (im.naturalHeight > 0 && im.naturalWidth / im.naturalHeight > 2.4) drop(p.src);
-              }}
-              onError={() => drop(p.src)}
-            />
-          ))}
+          {shown.map((p, i) =>
+            seen.has(i) ? (
+              <Pic
+                key={p.src}
+                className={i === index ? 'dg-slide on' : 'dg-slide'}
+                src={p.src}
+                alt={i === index ? p.alt || p.caption : ''}
+                aria-hidden={i === index ? undefined : true}
+                sizes="(max-width: 959px) 100vw, 560px"
+                widths={[384, 640, 750, 828, 1080]}
+                onLoad={(e) => {
+                  const im = e.currentTarget;
+                  if (im.naturalHeight > 0 && im.naturalWidth / im.naturalHeight > 2.4) drop(p.src);
+                }}
+                onError={() => drop(p.src)}
+              />
+            ) : null,
+          )}
           {shown[index]?.caption ? <span className="dg-cap">{shown[index].caption}</span> : null}
         </div>
         {count > 1 && (

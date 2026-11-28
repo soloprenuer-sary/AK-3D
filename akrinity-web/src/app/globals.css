@@ -1790,3 +1790,8 @@ header.site:has(.mobile-menu){z-index:45}
   body:has(.buyrow){padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
   body:has(.buyrow) .wa-help{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Product page speed: the browser skips styling and drawing these until the visitor scrolls near.
+   Only the reviews and what follows them, so the jump links above always land in the right place.
+   The size is a first guess for the scrollbar; the real height is remembered once drawn. */
+main>.review-section,main>.related{content-visibility:auto;contain-intrinsic-size:auto 700px}

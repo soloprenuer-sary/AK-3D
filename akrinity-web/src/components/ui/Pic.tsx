@@ -3,7 +3,7 @@
 import { useState, type ImgHTMLAttributes } from 'react';
 
 /** Pictures are resized and served as WebP by Vercel's image service (see `images` in next.config.mjs). */
-const WIDTHS = [256, 384, 640, 828, 1080];
+const WIDTHS = [256, 384, 640, 750, 828, 1080];
 const REMOTE = /^https:\/\/(admin\.akrinity\.in|m\.media-amazon\.com)\//;
 
 function canOptimize(src: string): boolean {

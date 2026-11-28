@@ -7,18 +7,24 @@ import { Pic } from '@/components/ui/Pic';
 export function PhotoCarousel({ photos, name }: { photos: string[]; name: string }) {
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  // The furthest photo downloaded so far: only the first two load with the page, the rest as the
+  // visitor gets near them.
+  const [reach, setReach] = useState(1);
   const last = photos.length - 1;
 
   const onScroll = () => {
     const el = track.current;
     if (!el || el.clientWidth === 0) return;
-    setIndex(Math.round(el.scrollLeft / el.clientWidth));
+    const at = el.scrollLeft / el.clientWidth;
+    setIndex(Math.round(at));
+    setReach((r) => Math.max(r, Math.ceil(at) + 1));
   };
 
   const goTo = (i: number) => {
     const el = track.current;
     if (!el) return;
     const next = Math.max(0, Math.min(last, i));
+    setReach((r) => Math.max(r, next + 1));
     el.scrollTo({ left: next * el.clientWidth, behavior: 'smooth' });
     setIndex(next);
   };
@@ -43,13 +49,15 @@ export function PhotoCarousel({ photos, name }: { photos: string[]; name: string
         >
           {photos.map((src, i) => (
             <figure className="pc-slide" key={src + i} aria-roledescription="slide">
-              <Pic
-                src={src}
-                alt={`${name}, photo ${i + 1} of ${photos.length}`}
-                sizes="(max-width: 960px) 100vw, 640px"
-                widths={[384, 640, 828, 1080]}
-                priority={i === 0}
-              />
+              {i <= reach && (
+                <Pic
+                  src={src}
+                  alt={`${name}, photo ${i + 1} of ${photos.length}`}
+                  sizes="(max-width: 960px) calc(100vw - 42px), 640px"
+                  widths={[384, 640, 750, 828, 1080]}
+                  priority={i === 0}
+                />
+              )}
             </figure>
           ))}
         </div>
