@@ -75,7 +75,7 @@ Errors, all with a `code`:
 | 404 | `not_found` | Order number and email/phone/key do not match |
 | 409 | `not_cancellable` | Cancel only while the order is Pending, On hold or Processing. Show "This order has already been shipped. You can ask for a return once it arrives." |
 | 409 | `not_delivered_yet` | Returns only after the order is In transit or Completed |
-| 409 | `return_window_closed` | More than 7 days after delivery (`AKRINITY_RETURN_DAYS`) |
+| 409 | `return_window_closed` | More than 2 days after delivery (`AKRINITY_RETURN_DAYS`, default 2) |
 | 409 | `made_to_order` | Made-to-order and personalised items are returned only when faulty (`reason: faulty`) |
 | 409 | `already_requested` + `reference` | One open request per order. Show the reference (the order number, for example `#302`). |
 | 429 | `busy` | Too many requests this hour |

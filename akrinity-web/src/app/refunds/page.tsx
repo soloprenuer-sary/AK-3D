@@ -11,12 +11,12 @@ export default function RefundsPage() {
     <InfoPage
       title="Refund and cancellation"
       intro="Cancelling is simple before we start printing. After printing starts, the rules depend on what was made."
-      image={{ src: '/images/about/slide-workshop.png', alt: 'The Akrinity workshop, where parts are made and finished' }}
+      image={{ src: '/images/about/refunds.svg', alt: 'A cancelled order receipt and a rupee coin going back to a payment card: cancel before printing for a full refund' }}
       sections={[
         {
           heading: 'Before printing starts',
           paragraphs: [
-            'You can cancel a made-to-order order for a full refund, as long as printing has not started. Write to us with your order number. [Refund processing fee, if any: VERIFY]',
+            'You can cancel a made-to-order order for a full refund, as long as printing has not started. Write to us with your order number. We charge no cancellation or processing fee.',
           ],
         },
         {
@@ -27,7 +27,10 @@ export default function RefundsPage() {
         },
         {
           heading: 'Ready-made items',
-          paragraphs: ['Unused items in original packing can be returned within 2 days. See the returns page for the steps.'],
+          paragraphs: [
+            'Unused items in original packing can be returned within 2 days of delivery. See the returns page for the steps.',
+            'For these returns the reverse shipping charge is deducted from your refund. You do not pay it if the item arrived damaged, faulty or wrong.',
+          ],
         },
         {
           heading: 'How refunds are paid',

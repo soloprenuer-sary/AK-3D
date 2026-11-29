@@ -9,7 +9,7 @@
  *   define( 'AKRINITY_DELAY_EMAILS', true );       // tell the customer when an order is late (default true)
  *   define( 'AKRINITY_DELAY_GRACE_DAYS', 2 );      // working days past the print time before an order counts as late (default 2)
  *   define( 'AKRINITY_QUOTE_DAYS', 7 );            // days a sent quote can be accepted (default 7)
- *   define( 'AKRINITY_RETURN_DAYS', 7 );           // days after delivery a return can be requested (default 7)
+ *   define( 'AKRINITY_RETURN_DAYS', 2 );           // days after delivery a return can be requested (default 2)
  *
  * All routes are under /wp-json/akrinity/v1/ and need the storefront's shared secret (X-Akrinity-Key):
  *   GET  /quote/view?ref=QR-12&exp=...&token=...      what the customer is asked to accept
@@ -556,7 +556,7 @@ function akrq_order_rule( WC_Order $o, string $type, string $reason, ?int $now =
 	} else {
 		$from = $from->getTimestamp();
 	}
-	if ( $now > $from + akrq_int( 'AKRINITY_RETURN_DAYS', 7 ) * DAY_IN_SECONDS ) {
+	if ( $now > $from + akrq_int( 'AKRINITY_RETURN_DAYS', 2 ) * DAY_IN_SECONDS ) {
 		return 'return_window_closed';
 	}
 	foreach ( $o->get_items() as $item ) {

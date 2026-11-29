@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { InfoPage } from '@/components/layout/InfoPage';
+import { site } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Grievance officer',
@@ -11,11 +12,16 @@ export default function GrievancePage() {
     <InfoPage
       title="Grievance officer"
       intro="If something has gone wrong and we have not put it right, contact our grievance officer. We take every complaint seriously."
-      note="DRAFT. The officer's details are placeholders until the owner confirms them. [LAWYER/CA]"
+      image={{ src: '/images/about/story.png', alt: 'The Akrinity studio team at work' }}
       sections={[
         {
           heading: 'Grievance officer',
-          paragraphs: ['Name: [Grievance officer name]', 'Email: [grievance email]', 'Address: [studio address]'],
+          paragraphs: [
+            'Grievance Officer, Akrinity',
+            `Email: ${site.supportEmail}`,
+            `Phone: ${site.whatsappText}`,
+            `Address: ${site.studioAddress}`,
+          ],
         },
         {
           heading: 'What happens next',

@@ -576,7 +576,7 @@ const REQUEST_ERRORS: Record<string, string> = {
   not_cancellable:
     'This order has already been shipped, so it cannot be cancelled. You can ask for a return once it arrives.',
   not_delivered_yet: 'A return can be requested once the order has shipped.',
-  return_window_closed: 'The 7-day return window for this order has passed. Please contact us.',
+  return_window_closed: 'The 2-day return window for this order has passed. Please contact us.',
   made_to_order:
     'Made-to-order and personalised items can be returned only when they arrive faulty. Choose "It arrived faulty or damaged" or contact us.',
   invalid: 'Please choose a reason and try again.',

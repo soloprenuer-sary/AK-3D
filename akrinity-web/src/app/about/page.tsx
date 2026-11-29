@@ -82,8 +82,8 @@ export default function About() {
             </ul>
           </div>
           <img
-            src="/images/about/hero.png"
-            alt="Illustration of four printed objects in brand colours"
+            src="/images/about/print-farm.svg"
+            alt="A print farm: shelves of 3D printers at work while three people check parts and designs"
             width={1200}
             height={900}
           />

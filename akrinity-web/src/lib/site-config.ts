@@ -7,7 +7,7 @@
  *   NEXT_PUBLIC_WHATSAPP           the WhatsApp number with country code, for example 919876543210
  *   NEXT_PUBLIC_SUPPORT_EMAIL      the support email address
  *   NEXT_PUBLIC_GSTIN              the shop's GSTIN
- *   NEXT_PUBLIC_STUDIO_ADDRESS     the studio address, shown with the map and used to centre it
+ *   NEXT_PUBLIC_STUDIO_ADDRESS     the business address, shown with the map and on the policy pages
  *   NEXT_PUBLIC_REPLY_HOURS        usual reply time in hours, for example 4
  *   NEXT_PUBLIC_PRINT_DAYS         working days to print and pack (default 2)
  *   NEXT_PUBLIC_DELIVERY_DAYS      working days from dispatch to delivery (default 5)
@@ -28,6 +28,10 @@ function liveAddress(): string {
   return 'https://ak-3-d.vercel.app';
 }
 
+/** Business details shown to customers. The matching Vercel settings override them when set. */
+const DEFAULT_SUPPORT_EMAIL = 'support@akrinity.in';
+const DEFAULT_ADDRESS = '202, Om Sai Darshan, Kamatghar, Bhiwandi 421305, Maharashtra, India';
+
 /** Support WhatsApp number. NEXT_PUBLIC_WHATSAPP overrides it when set. */
 const DEFAULT_WHATSAPP = '918459625396';
 const whatsappDigits =
@@ -44,9 +48,9 @@ export const site = {
       : `+${whatsappDigits}`
     : '',
   whatsappLink: whatsappDigits ? `https://wa.me/${whatsappDigits}` : '',
-  supportEmail: text(process.env.NEXT_PUBLIC_SUPPORT_EMAIL),
+  supportEmail: text(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) || DEFAULT_SUPPORT_EMAIL,
   gstin: text(process.env.NEXT_PUBLIC_GSTIN).toUpperCase(),
-  studioAddress: text(process.env.NEXT_PUBLIC_STUDIO_ADDRESS),
+  studioAddress: text(process.env.NEXT_PUBLIC_STUDIO_ADDRESS) || DEFAULT_ADDRESS,
   replyHours: num(process.env.NEXT_PUBLIC_REPLY_HOURS, 0),
   printDays: num(process.env.NEXT_PUBLIC_PRINT_DAYS, 2),
   deliveryDays: num(process.env.NEXT_PUBLIC_DELIVERY_DAYS, 5),

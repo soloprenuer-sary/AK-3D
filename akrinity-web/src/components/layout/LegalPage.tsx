@@ -10,18 +10,10 @@ export interface LegalSection {
 
 /**
  * Text markup used in the legal pages:
- *   [[SOMETHING]]        a value still to be filled in (shown highlighted)
  *   {{/path|link text}}  a link to another page on the site
  */
 function rich(text: string): ReactNode[] {
-  return text.split(/(\[\[.*?\]\]|\{\{.*?\}\})/g).map((part, i) => {
-    if (part.startsWith('[[')) {
-      return (
-        <mark key={i} className="legal-ph">
-          {part.slice(2, -2)}
-        </mark>
-      );
-    }
+  return text.split(/(\{\{.*?\}\})/g).map((part, i) => {
     if (part.startsWith('{{')) {
       const [href, label] = part.slice(2, -2).split('|');
       return (
@@ -34,17 +26,17 @@ function rich(text: string): ReactNode[] {
   });
 }
 
-/** A long legal document: sample banner, "information needed" box, contents list and numbered sections. */
+/** A long legal document: contents list and numbered sections. */
 export function LegalPage({
   title,
   intro,
-  needed,
+  updated,
   sections,
 }: {
   title: string;
   intro: string;
-  /** Facts the owner must supply before the page can be finalised. */
-  needed: string[];
+  /** For example "29 November 2026". Change it whenever the wording changes. */
+  updated: string;
   sections: LegalSection[];
 }) {
   return (
@@ -56,25 +48,10 @@ export function LegalPage({
       </nav>
 
       <section className="wrap legal-head">
-        <span className="tag accent">Sample · not final</span>
+        <span className="tag accent">Akrinity</span>
         <h1 className="d">{title}</h1>
         <p>{intro}</p>
-        <p className="meta">
-          Last updated: <mark className="legal-ph">DATE</mark>
-        </p>
-      </section>
-
-      <section className="wrap legal-need" aria-labelledby="need-h">
-        <h2 id="need-h">Information needed before this goes live</h2>
-        <p>
-          Everything below is sample wording. The highlighted values must be replaced with real
-          ones, and the whole page must be reviewed by a lawyer (LAWYER) before launch. We need:
-        </p>
-        <ul>
-          {needed.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
+        <p className="meta">Last updated: {updated}</p>
       </section>
 
       <section className="wrap legal">

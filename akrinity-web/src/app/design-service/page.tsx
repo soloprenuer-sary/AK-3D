@@ -39,7 +39,7 @@ export default function DesignService() {
         },
         {
           heading: 'What you keep',
-          paragraphs: ['Design ownership and licence terms are set out in the file and IP terms before you send anything. [LAWYER/CA]'],
+          paragraphs: ['Design ownership and licence terms are set out in the file and IP terms before you send anything.'],
         },
       ]}
     >

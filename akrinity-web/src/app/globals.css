@@ -855,14 +855,6 @@ dialog::backdrop{background:rgba(11,11,12,.55)}
 .legal-head{padding-block:12px 8px}
 .legal-head h1{margin-top:14px;font-size:clamp(44px,6vw,72px);line-height:.98}
 .legal-head p{margin-top:12px;max-width:640px;font-size:18px;line-height:1.55;color:var(--muted)}
-.legal-ph{background:var(--accent);color:var(--ink);padding:0 6px;border-radius:6px;font-weight:600;font-size:.92em}
-.legal-need{margin-block:20px}
-.legal-need{padding:22px 26px;border:1.5px dashed var(--ink);border-radius:20px;background:var(--white)}
-.legal-need h2{font:400 26px/1.1 var(--display);text-transform:uppercase;margin-bottom:8px}
-.legal-need p{color:var(--muted);margin-bottom:8px}
-.legal-need ul{margin:0;padding-left:20px;columns:2;column-gap:36px}
-.legal-need li{break-inside:avoid;padding:2px 0;font-size:15px}
-@media (max-width:760px){.legal-need ul{columns:1}}
 .legal{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:20px var(--sec)}
 @media (min-width:960px){.legal{grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start}}
 .legal-toc{font-size:14px}
@@ -1718,7 +1710,7 @@ header.site:has(.mobile-menu){z-index:45}
 .ab-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--white);border:1.5px solid var(--ink);border-radius:28px;padding:24px}
 .ab-hero h1{font-size:clamp(40px,5.4vw,70px);line-height:1}
 .ab-hero p{margin-top:12px;font-size:17px;color:var(--muted);max-width:540px}
-.ab-hero img{width:100%;height:auto;max-height:340px;object-fit:cover;border:1.5px solid var(--ink);border-radius:20px;display:block}
+.ab-hero img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1.5px solid var(--ink);border-radius:20px;display:block}
 .ab-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .ab-facts{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ab-facts li{padding:5px 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--ink);font-size:13px;font-weight:600}

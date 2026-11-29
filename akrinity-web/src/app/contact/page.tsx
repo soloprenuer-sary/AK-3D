@@ -73,9 +73,19 @@ export default function Contact() {
                   </dd>
                 </div>
               )}
+              {site.whatsappDigits && (
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href={`tel:+${site.whatsappDigits}`}>{site.whatsappText}</a>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>Studio</dt>
-                <dd>{site.studioAddress || 'Bhiwandi, India'}</dd>
+                <dd>
+                  {site.name}, {site.studioAddress}
+                </dd>
               </div>
               {site.replyHours > 0 && (
                 <div>

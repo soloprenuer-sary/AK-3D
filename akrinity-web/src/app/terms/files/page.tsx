@@ -11,7 +11,7 @@ export default function FileTermsPage() {
     <InfoPage
       title="File and IP terms"
       intro="You send us your files and we print them. These terms say who owns what, and what we will not print."
-      note="DRAFT. Needs legal review before the site goes live. [LAWYER/CA]"
+      image={{ src: '/images/about/file-terms.svg', alt: 'A 3D model file with a lock and a check mark: your files stay private and your rights matter' }}
       sections={[
         {
           heading: 'Your rights',
@@ -34,7 +34,7 @@ export default function FileTermsPage() {
         {
           heading: 'Design ownership',
           paragraphs: [
-            'For custom designs we model for you, the terms of ownership or licence are set out in the quote before you approve it. [LAWYER/CA] Wording to be confirmed: perpetual and worldwide ownership, or a licence limited to your order.',
+            'For custom designs we model for you, the terms of ownership or licence are set out in the quote before you approve it.',
           ],
         },
         {

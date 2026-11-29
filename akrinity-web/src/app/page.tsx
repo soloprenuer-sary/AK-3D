@@ -16,6 +16,9 @@ import { getListGuides, getListProducts } from '@/lib/catalogue';
 /** Pages are rebuilt in the background at most once a minute, so WordPress edits appear without a deploy. */
 export const revalidate = 60;
 
+/** The home page's own address, so search engines are not sent to "/index". */
+export const metadata = { alternates: { canonical: '/' } };
+
 export default async function HomePage() {
   const [guides, products] = await Promise.all([getListGuides(), getListProducts()]);
   return (

@@ -1,0 +1,27 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 3D model file with a lock and a check mark: your files, your rights">
+  <rect width="1200" height="900" fill="#F3F0E8"/>
+  <!-- file sheet -->
+  <path d="M300 120 H610 L720 230 V610 C720 623 710 633 697 633 H300 C287 633 277 623 277 610 V143 C277 130 287 120 300 120 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M610 120 V207 C610 220 620 230 633 230 H720 Z" fill="#D8FF2A" stroke="#0B0B0B" stroke-width="7" stroke-linejoin="round"/>
+  <!-- 3D cube on the sheet -->
+  <g stroke="#0B0B0B" stroke-width="7" stroke-linejoin="round">
+    <path d="M498 262 L612 325 L498 388 L384 325 Z" fill="#7A52EC"/>
+    <path d="M384 325 L498 388 V518 L384 455 Z" fill="#5B2BE0"/>
+    <path d="M612 325 L498 388 V518 L612 455 Z" fill="#FF6B1F"/>
+  </g>
+  <!-- file type tag -->
+  <rect x="402" y="548" width="192" height="52" rx="26" fill="#0B0B0B"/>
+  <text x="498" y="583" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="#FFFFFF">STL · 3MF</text>
+  <!-- lock badge -->
+  <circle cx="850" cy="320" r="120" fill="#5B2BE0" stroke="#0B0B0B" stroke-width="7"/>
+  <path d="M808 308 V278 C808 253 827 236 850 236 C873 236 892 253 892 278 V308" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <rect x="784" y="306" width="132" height="100" rx="16" fill="#FFFFFF"/>
+  <circle cx="850" cy="346" r="13" fill="#0B0B0B"/>
+  <rect x="844" y="350" width="12" height="30" rx="6" fill="#0B0B0B"/>
+  <!-- check badge -->
+  <circle cx="850" cy="560" r="78" fill="#D8FF2A" stroke="#0B0B0B" stroke-width="7"/>
+  <path d="M810 562 L838 590 L892 530" stroke="#0B0B0B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- label -->
+  <rect x="60" y="720" width="1080" height="110" rx="55" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="7"/>
+  <text x="600" y="790" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#0B0B0B">Your files stay private. Your rights matter.</text>
+</svg>

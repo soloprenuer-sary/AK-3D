@@ -101,7 +101,7 @@ export function OrderActions({ order, access }: { order: OrderLookup; access: Or
           <p className="meta">
             {type === 'cancel'
               ? 'We can cancel it while it has not shipped. We confirm by email.'
-              : 'You can ask for a return within 7 days of delivery. Made-to-order and personalised items are returned only when faulty.'}{' '}
+              : 'You can ask for a return within 2 days of delivery. Made-to-order and personalised items are returned only when faulty.'}{' '}
             {order.payment_method === 'cod'
               ? type === 'cancel'
                 ? 'You chose cash on delivery, so there is nothing to refund.'
