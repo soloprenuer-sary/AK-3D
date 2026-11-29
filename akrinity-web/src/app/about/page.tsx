@@ -48,6 +48,41 @@ const MATERIALS = [
   { tone: 'ink', name: 'Resin', text: 'Very fine detail' },
 ];
 
+/** How Akrinity began, one picture per step (dates and printer counts from the owner). */
+const STORY = [
+  {
+    src: '/images/about/story-1-start.svg',
+    alt: 'Two colleagues talking in a city office with a light bulb above them',
+    caption: 'A corporate job, a meeting with Sujit, and a decision to start something unique.',
+  },
+  {
+    src: '/images/about/story-2-research.svg',
+    alt: 'Two people researching 3D printing on a laptop at night',
+    caption: 'October 2025: our research led us to 3D printing.',
+  },
+  {
+    src: '/images/about/story-3-first-printer.svg',
+    alt: 'A first 3D printer on a table beside its opened box',
+    caption: '1 November 2025: our first printer arrived, an Anycubic Kobra 2 Neo.',
+  },
+  {
+    src: '/images/about/story-4-home.svg',
+    alt: 'Four 3D printers on shelves at home while two people pack finished prints',
+    caption:
+      'March 2026: we were making products on four Kobra 2 Neo printers, as a small side business at home.',
+  },
+  {
+    src: '/images/about/story-5-move.svg',
+    alt: 'A truck loaded with a printer and boxes arriving at a new studio',
+    caption: 'April 2026: we moved to a new place to build a proper studio.',
+  },
+  {
+    src: '/images/about/story-6-today.svg',
+    alt: 'The studio today, with seven FDM printers and one resin printer',
+    caption: 'Today: 7 FDM printers and 1 resin printer.',
+  },
+];
+
 export default function About() {
   return (
     <main id="main">
@@ -155,36 +190,21 @@ export default function About() {
         </section>
 
         <div className="ab-studio">
-          <StudioSlider
-            slides={[
-              {
-                src: '/images/about/slide-printer.png',
-                alt: 'Illustration of a 3D printer building a part layer by layer',
-                caption: 'The printer: one thin layer at a time.',
-              },
-              {
-                src: '/images/about/slide-workshop.png',
-                alt: 'Illustration of the workshop bench where parts are finished',
-                caption: 'The workshop: where parts are finished.',
-              },
-              {
-                src: '/images/about/slide-packaging.png',
-                alt: 'Illustration of a box being packed for dispatch',
-                caption: 'Packing: checked, wrapped and boxed.',
-              },
-            ]}
-          />
+          <StudioSlider slides={STORY} />
           <div className="ab-stack">
             <section className="ab-card" aria-labelledby="ab-why">
               <h2 id="ab-why">Why we started</h2>
               <p>
-                Many of the problems we print for are small and specific: a shelf for a growing car
-                collection, a mount that keeps rackets off the floor, a stand for two controllers
-                and a headset.
+                Akrinity began beside a corporate job. Satyam met Sujit, and the two decided to
+                start something unique of their own.
               </p>
               <p>
-                They are hard to solve with a shop-bought object and quick to solve with a 3D
-                printer. We make the part that fits your space, your collection or your idea.
+                Their research led to 3D printing. One printer at home grew into a small side
+                business, and then into a studio in Bhiwandi.
+              </p>
+              <p>
+                A 3D printer turns an idea into a real object, one layer at a time. So we make the
+                part that fits your space, your collection or your idea.
               </p>
             </section>
             {/* VERIFY with the owner: the promise lines are drafts until the studio confirms them. */}

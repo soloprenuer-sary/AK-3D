@@ -36,7 +36,7 @@ export function SiteFooter({ tree }: { tree: ShopCategory[] }) {
           <div>
             <h2>Custom</h2>
             <Link href="/quote">Request a quote</Link>
-            <Link href="/design-service">Design service</Link>
+            <Link href="/design-service">3D Design service</Link>
             <Link href="/materials">Materials</Link>
             <Link href="/business">Business and bulk</Link>
             <Link href="/how-we-print">How we print</Link>

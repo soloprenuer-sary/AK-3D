@@ -176,7 +176,7 @@ export function MegaNav({ menu }: { menu: MenuCategory[] }) {
                   Shop all products
                 </Link>
                 <Link href="/design-service" onClick={go}>
-                  Need something custom? Design service
+                  Need something custom? 3D Design service
                 </Link>
               </span>
             </div>

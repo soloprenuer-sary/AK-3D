@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 export interface SlideItem {
   src: string;
@@ -8,9 +8,20 @@ export interface SlideItem {
   caption: string;
 }
 
-/** A slider of studio pictures with previous and next buttons and dots. Swipe works on phones. */
-export function StudioSlider({ slides }: { slides: SlideItem[] }) {
+/** A picture slider with previous and next buttons and dots. Swipe works on phones. */
+export function StudioSlider({
+  slides,
+  label = 'Our story',
+  eager = false,
+}: {
+  slides: SlideItem[];
+  /** The name read out for the slider. */
+  label?: string;
+  /** Load the picture at once, for a slider at the top of a page. */
+  eager?: boolean;
+}) {
   const [index, setIndex] = useState(0);
+  const touchX = useRef<number | null>(null);
   const last = slides.length - 1;
   const go = (i: number) => setIndex(Math.max(0, Math.min(last, i)));
   const current = slides[index];
@@ -19,16 +30,28 @@ export function StudioSlider({ slides }: { slides: SlideItem[] }) {
     <section
       className="studio-slider"
       aria-roledescription="carousel"
-      aria-label="Inside the studio"
+      aria-label={label}
     >
-      <figure className="ss-stage">
+      <figure
+        className="ss-stage"
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          const from = touchX.current;
+          const to = e.changedTouches[0]?.clientX;
+          touchX.current = null;
+          if (from === null || to === undefined || Math.abs(to - from) < 40) return;
+          go(index + (to < from ? 1 : -1));
+        }}
+      >
         <img
           key={current.src}
           src={current.src}
           alt={current.alt}
           width={1200}
           height={900}
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           className="ss-img"
         />
         <figcaption className="ss-caption">

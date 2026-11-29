@@ -43,7 +43,7 @@ const ORGANISATION = {
   '@type': 'Organization',
   name: 'Akrinity',
   url: site.url,
-  logo: `${site.url}/icon.svg`,
+  logo: `${site.url}/images/akrinity-logo.svg`,
   description: DESCRIPTION,
   address: { '@type': 'PostalAddress', addressLocality: 'Bhiwandi', addressCountry: 'IN' },
   ...(site.supportEmail ? { email: site.supportEmail } : {}),

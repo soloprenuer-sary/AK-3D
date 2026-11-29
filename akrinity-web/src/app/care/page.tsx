@@ -1,17 +1,45 @@
 import type { Metadata } from 'next';
 import { InfoPage } from '@/components/layout/InfoPage';
+import { StudioSlider } from '@/components/layout/StudioSlider';
 
 export const metadata: Metadata = {
   title: 'Care and safety',
   description: 'How to clean and care for your prints, and what they are and are not safe for.',
 };
 
+/** One picture and care note for each material. The facts match the material guides and the cards below. */
+const MATERIALS = [
+  {
+    src: '/images/about/care-pla.svg',
+    alt: 'A PLA filament spool beside a vase, a planter and a desk ornament',
+    caption:
+      'PLA / PLA+: best for indoor decor. Wash with mild soap without soaking, and keep it out of hot cars and direct sun.',
+  },
+  {
+    src: '/images/about/care-petg.svg',
+    alt: 'A PETG filament spool beside a bracket, a clip and a storage holder',
+    caption:
+      'PETG: tougher, for parts that get used, with better heat and moisture resistance than PLA. For long strong sun, choose ASA.',
+  },
+  {
+    src: '/images/about/care-abs-asa.svg',
+    alt: 'An ABS or ASA filament spool beside a gear and an outdoor bracket in the sun',
+    caption: 'ABS / ASA: handles heat and impact. For outdoor parts, choose ASA.',
+  },
+  {
+    src: '/images/about/care-resin.svg',
+    alt: 'A bottle of resin beside a detailed miniature figure, a die and a ring',
+    caption:
+      'Resin: very fine detail but more brittle. Handle gently, do not soak, and keep it out of hot cars and direct sun.',
+  },
+];
+
 export default function CarePage() {
   return (
     <InfoPage
       title="Care and safety"
       intro="A few simple steps keep your print looking good. Read the safety notes before you use a piece."
-      image={{ src: '/images/about/materials.png', alt: 'Akrinity print materials: PLA, PETG, ABS/ASA and resin' }}
+      media={<StudioSlider slides={MATERIALS} label="Care for each material" eager />}
       sections={[
         {
           heading: 'Cleaning',

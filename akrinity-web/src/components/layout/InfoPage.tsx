@@ -13,6 +13,7 @@ export function InfoPage({
   sections,
   note,
   image,
+  media,
   children,
 }: {
   title: string;
@@ -21,6 +22,8 @@ export function InfoPage({
   note?: string;
   /** Photo for the hero. Without it, the page shows the image placeholder. */
   image?: { src: string; alt: string };
+  /** Shown in the hero in place of a single photo, for example a picture slider. */
+  media?: ReactNode;
   /** Extra content shown after the sections, for example a form. */
   children?: ReactNode;
 }) {
@@ -46,7 +49,9 @@ export function InfoPage({
               </p>
             )}
           </div>
-          {image ? (
+          {media ? (
+            media
+          ) : image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img className="info-img" src={image.src} alt={image.alt} />
           ) : (

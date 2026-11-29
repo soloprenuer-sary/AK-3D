@@ -3,17 +3,17 @@ import Link from 'next/link';
 import { InfoPage } from '@/components/layout/InfoPage';
 
 export const metadata: Metadata = {
-  title: 'Design service',
+  title: '3D Design service',
   description: 'Send a sketch, photo or idea and we turn it into an original 3D design, ready to print.',
 };
 
 export default function DesignService() {
   return (
     <InfoPage
-      title="Design service"
+      title="3D Design service"
       intro="Have a sketch, a photo or just an idea? We model it as an original 3D design, check it prints well, and only then quote the print."
       note="Original designs only. We do not model licensed characters or copy someone else's work."
-      image={{ src: '/images/about/story.png', alt: 'From idea to part: a sketch becomes a 3D design ready to print' }}
+      image={{ src: '/images/about/design-service.svg', alt: 'From a sketch to a 3D model to a printed part, with a designer working beside a customer' }}
       sections={[
         {
           heading: '1. Tell us the idea',

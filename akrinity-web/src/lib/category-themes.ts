@@ -82,7 +82,7 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
     cta: {
       title: 'Want a lamp or vase in your own shape?',
       text: 'Send a sketch or an idea. We model it, check it prints well, and quote it.',
-      label: 'See the design service',
+      label: 'See the 3D design service',
       href: '/design-service',
     },
   },
@@ -173,7 +173,7 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
     cta: {
       title: 'A figurine from your photo or sketch',
       text: 'We model it as an original design, show you previews, then print it.',
-      label: 'See the design service',
+      label: 'See the 3D design service',
       href: '/design-service',
     },
   },
@@ -203,7 +203,7 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
     cta: {
       title: 'Have a character idea of your own?',
       text: 'Original ideas only. We cannot model existing characters from other creators.',
-      label: 'See the design service',
+      label: 'See the 3D design service',
       href: '/design-service',
     },
   },
@@ -441,7 +441,7 @@ export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
     cta: {
       title: 'Want a stand sized for your collection?',
       text: 'Send a sketch or an idea. We model it, check it prints well, and quote it.',
-      label: 'See the design service',
+      label: 'See the 3D design service',
       href: '/design-service',
     },
   },
@@ -541,7 +541,7 @@ export function themeFor(slug: string, index = 0): CategoryTheme {
     cta: {
       title: 'Need something made for you?',
       text: 'Send a sketch or an idea. We model it, check it prints well, and quote it.',
-      label: 'See the design service',
+      label: 'See the 3D design service',
       href: '/design-service',
     },
   };
