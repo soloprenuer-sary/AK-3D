@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { fetchQuote, type QuoteLink, type QuoteView } from '@/lib/auth-client';
-import { money, payHref, stageOf } from './quote-shared';
+import { Timeline } from '@/components/layout/Timeline';
+import { money, payHref, quoteHeadline, quoteSteps, quoteStatus, stageOf } from './quote-shared';
 
 const TRIES = 12;
 const WAIT_MS = 5000;
@@ -55,12 +56,15 @@ export function QuotePaid({ link }: { link: QuoteLink }) {
     return (
       <div className="info-card auth-card" role="status">
         <h2 className="d" style={{ marginTop: 0 }}>
-          Payment received
+          {quoteHeadline(q)}
         </h2>
         <p>
           Thank you. We have your payment{money(q.price) ? ` of ${money(q.price)}` : ''} for quote{' '}
-          <b>{q.ref ?? link.ref}</b>. A receipt is on its way to your email. We start printing now.
+          <b>{q.ref ?? link.ref}</b>. A receipt is on its way to your email.
+          {quoteStatus(q) === 'shipped' ? ' Your tracking details are sent by email.' : ''}
+          {quoteStatus(q) === 'completed' ? ' Thank you for printing with us.' : ''}
         </p>
+        <Timeline steps={quoteSteps(q)} label="Quote order progress" />
         <Link className="btn btn-primary" href="/track-order">
           Track your order
         </Link>

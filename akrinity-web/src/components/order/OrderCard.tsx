@@ -29,6 +29,17 @@ export function orderSteps(o: OrderLookup): TimelineStep[] {
       },
     ];
   }
+  const req = o.request;
+  const returnSteps: TimelineStep[] =
+    req && req.type === 'return' && req.state !== 'requested'
+      ? [
+          {
+            title: req.state === 'received' ? 'Return received' : 'Return approved',
+            note: req.state === 'received' ? 'We have your parcel back and are checking it.' : 'Check your email for how to send the item back.',
+            state: req.state === 'closed' ? 'done' : 'now',
+          },
+        ]
+      : [];
   return [
     { title: 'Order received', state: 'done' },
     {
@@ -61,6 +72,7 @@ export function orderSteps(o: OrderLookup): TimelineStep[] {
           : undefined,
       state: o.status === 'completed' ? 'done' : 'next',
     },
+    ...returnSteps,
   ];
 }
 
