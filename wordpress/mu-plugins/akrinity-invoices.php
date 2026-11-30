@@ -9,7 +9,7 @@
  *   define( 'AKRINITY_ADDRESS', "Street, Area\nBhiwandi 421302, Maharashtra" );
  *   define( 'AKRINITY_GSTIN', '27ABCDE1234F1Z5' );        // also shown in the email footers
  *   define( 'AKRINITY_HSN', '3926' );                      // default HSN code of the products (a product can override it with the custom field _akr_hsn)
- *   define( 'AKRINITY_SERVICE_SAC', '996812' );            // SAC code printed on the delivery and cash on delivery fee lines
+ *   (The delivery and cash on delivery fee lines show no HSN/SAC code, by owner decision 2026-11-30, pending CA review.)
  *   define( 'AKRINITY_SELLER_STATE', 'MH' );               // state code of the seller (default MH)
  *   define( 'AKRINITY_INVOICE_PREFIX', 'AK/26-27/' );      // start of every invoice number (default TEMP-)
  *   define( 'AKRINITY_INVOICE_PAD', 5 );                   // digits of the running number (default 5)
@@ -119,7 +119,6 @@ function akrinv_data( WC_Order $o ): array {
 		$intra = '' !== $ship_state && $ship_state === $seller_state;
 	}
 	$hsn_default = akrinv_const( 'AKRINITY_HSN', '3926' );
-	$sac         = akrinv_const( 'AKRINITY_SERVICE_SAC', '996812' );
 	$lines       = array();
 	$add         = function ( string $name, string $meta, string $hsn, $qty, float $taxable, float $tax ) use ( &$lines ) {
 		$lines[] = array(
@@ -147,10 +146,10 @@ function akrinv_data( WC_Order $o ): array {
 		$add( $item->get_name(), implode( ' | ', $meta ), '' !== $hsn ? $hsn : $hsn_default, (int) $item->get_quantity(), (float) $item->get_total(), (float) $item->get_total_tax() );
 	}
 	foreach ( $o->get_items( 'shipping' ) as $item ) {
-		$add( 'Delivery: ' . $item->get_name(), '', $sac, 1, (float) $item->get_total(), (float) $item->get_total_tax() );
+		$add( 'Delivery: ' . $item->get_name(), '', '', 1, (float) $item->get_total(), (float) $item->get_total_tax() );
 	}
 	foreach ( $o->get_items( 'fee' ) as $item ) {
-		$add( $item->get_name(), '', $sac, 1, (float) $item->get_total(), (float) $item->get_total_tax() );
+		$add( $item->get_name(), '', '', 1, (float) $item->get_total(), (float) $item->get_total_tax() );
 	}
 	$taxable = array_sum( wp_list_pluck( $lines, 'taxable' ) );
 	$tax     = array_sum( wp_list_pluck( $lines, 'tax' ) );
@@ -291,7 +290,8 @@ function akrinv_filename( WC_Order $o ): string {
 add_filter(
 	'woocommerce_email_attachments',
 	function ( $attachments, $email_id, $order ) {
-		if ( ! $order instanceof WC_Order || ! in_array( $email_id, array( 'customer_in_transit_order', 'customer_completed_order' ), true ) || ! akrinv_may_invoice( $order ) ) {
+		// Only the "Order completed" email carries the invoice, and only once the order status is Completed.
+		if ( ! $order instanceof WC_Order || 'customer_completed_order' !== $email_id || 'completed' !== $order->get_status() ) {
 			return $attachments;
 		}
 		$pdf = akrinv_pdf( $order );
