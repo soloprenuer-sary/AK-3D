@@ -10,6 +10,7 @@ import { Materials } from '@/components/home/Materials';
 import { SelectedWork } from '@/components/home/SelectedWork';
 import { FinalCta } from '@/components/home/FinalCta';
 import { KnowledgeHub } from '@/components/home/KnowledgeHub';
+import { ReelsStrip } from '@/components/home/ReelsStrip';
 
 import { getListGuides, getListProducts } from '@/lib/catalogue';
 
@@ -30,6 +31,7 @@ export default async function HomePage() {
       <CategoryTiles />
       <CustomBanner />
       <BestSellers products={products} />
+      <ReelsStrip />
       <ProcessSteps />
       <Materials />
       <KnowledgeHub guides={guides} />

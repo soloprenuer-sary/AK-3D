@@ -91,6 +91,7 @@ const SECTIONS: LegalSection[] = [
         'Essential: keep you signed in and remember your cart. The site does not work properly without them.',
         'Convenience: your browser remembers your cart, wishlist and compare list. We do not use analytics or advertising cookies.',
         'Security: help us block automated abuse of sign-up and contact forms.',
+        'Instagram: where the home page shows Instagram reels, Instagram may set its own cookies when they load. See Instagram\'s privacy policy.',
       ],
       'You can clear or block cookies in your browser settings, but parts of the site may then stop working.',
     ],
