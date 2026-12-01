@@ -23,7 +23,7 @@ const csp = [
   "font-src 'self' data:",
   `connect-src 'self' blob: data: ${wpOrigin} https://challenges.cloudflare.com https://*.cashfree.com`,
   "worker-src 'self' blob:",
-  'frame-src https://challenges.cloudflare.com https://www.google.com https://*.cashfree.com https://www.instagram.com',
+  'frame-src https://challenges.cloudflare.com https://www.google.com https://*.cashfree.com',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://*.cashfree.com",
