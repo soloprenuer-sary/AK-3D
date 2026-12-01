@@ -1790,10 +1790,5 @@ header.site:has(.mobile-menu){z-index:45}
    The size is a first guess for the scrollbar; the real height is remembered once drawn. */
 main>.review-section,main>.related{content-visibility:auto;contain-intrinsic-size:auto 700px}
 
-/* Instagram reel cards on the home page: each opens its reel. */
-.reel-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-height:300px;padding:22px;border:1.5px solid var(--ink);border-radius:24px;background:linear-gradient(165deg,var(--violet) 0%,var(--ink) 78%);color:var(--white);text-decoration:none}
-.reel-card:nth-child(2n) .reel-play{background:var(--accent)}
-.reel-play{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:20px;line-height:1;padding-left:4px}
-.reel-cap{font:400 24px/1.12 var(--display);text-transform:uppercase;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
-.reel-go{font-weight:700;font-size:14px;color:var(--accent)}
-.reel-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Instagram reel frames on the home page. */
+.reel-frame{display:block;width:100%;max-width:328px;height:560px;border:1.5px solid var(--ink);border-radius:20px;background:var(--white)}
