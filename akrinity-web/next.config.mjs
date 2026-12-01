@@ -17,13 +17,13 @@ try {
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://sdk.cashfree.com https://www.instagram.com`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://sdk.cashfree.com`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${wpOrigin} https://m.media-amazon.com https://secure.gravatar.com https://*.cdninstagram.com https://*.fbcdn.net`,
+  `img-src 'self' data: blob: ${wpOrigin} https://m.media-amazon.com https://secure.gravatar.com`,
   "font-src 'self' data:",
   `connect-src 'self' blob: data: ${wpOrigin} https://challenges.cloudflare.com https://*.cashfree.com`,
   "worker-src 'self' blob:",
-  'frame-src https://challenges.cloudflare.com https://www.google.com https://*.cashfree.com https://www.instagram.com',
+  'frame-src https://challenges.cloudflare.com https://www.google.com https://*.cashfree.com',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self' https://*.cashfree.com",
