@@ -14,7 +14,7 @@ const EMBED_SCRIPT = 'https://www.instagram.com/embed.js';
 
 /** Instagram reels in a slider, from the list in lib/reels.ts. Nothing is shown while the list is empty. */
 export function ReelsStrip() {
-  const shown = REELS.slice(0, 12);
+  const shown = REELS.slice(0, 24);
 
   useEffect(() => {
     if (shown.length === 0) return;
