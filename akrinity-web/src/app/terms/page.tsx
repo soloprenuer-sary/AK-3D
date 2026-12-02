@@ -30,7 +30,7 @@ const SECTIONS: LegalSection[] = [
     heading: 'Prices and payment',
     body: [
       'Prices are in Indian rupees and include GST unless the page says otherwise. Shipping charges, if any, are shown before you pay.',
-      'You can pay online by UPI, card or net banking through our payment partner, Cashfree, or by cash on delivery where checkout offers it. Cash on delivery is not available for made-to-order or personalised items, or for orders above the limit applied at checkout. Any cash on delivery fee is shown before you place the order.',
+      'You can pay online by UPI, card or net banking through our payment partner, Easebuzz, or by cash on delivery where checkout offers it. Cash on delivery is not available for made-to-order or personalised items, or for orders above the limit applied at checkout. Any cash on delivery fee is shown before you place the order.',
       'Bulk prices on a product page are for information. To buy at a bulk price, send a {{/business|bulk quote request}} and we confirm the price in writing.',
     ],
   },

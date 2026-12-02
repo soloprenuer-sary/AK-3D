@@ -1,23 +1,23 @@
 <?php
 /**
  * Plugin Name: Akrinity quote payment on the storefront
- * Description: Lets the customer pay an approved custom quote on the website (Vercel) instead of on the WordPress pay page. The storefront asks this plugin for a Cashfree payment session; the Cashfree checkout then opens on the website. After paying, Cashfree sends the customer through the Cashfree plugin's own capture step (which marks the order paid, and with it the quote), and on to the website's /quote/paid page. Works with akrinity-quotes.php, akrinity-requests.php and the Cashfree plugin. Version 1.0.0.
+ * Description: Lets the customer pay an approved custom quote from the website (Vercel). The storefront asks this plugin to start the Easebuzz payment for the quote's order; the plugin returns the address to send the customer to (the WooCommerce pay page, which hands over to Easebuzz). After paying, Easebuzz returns through the Easebuzz plugin (which marks the order paid, and with it the quote), and the customer goes on to the website's /quote/paid page. Works with akrinity-quotes.php, akrinity-requests.php and the Easebuzz WooCommerce plugin (gateway id payeasebuzz). Version 2.0.0.
  *
  * Route (shared key, called by the storefront server only):
- *   POST /akrinity/v1/quote/pay   {ref, exp, token}   ->  { ok, payment_session_id, mode, amount }
+ *   POST /akrinity/v1/quote/pay   {ref, exp, token}   ->  { ok, redirect, amount }
  *
- * Nothing to set. The Cashfree app id, secret and test or live mode come from WooCommerce > Settings > Payments > Cashfree.
+ * Nothing to set. The Easebuzz key, salt and test or live mode come from WooCommerce > Settings > Payments > Easebuzz.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** The storefront page that opens the Cashfree checkout for a quote: the accept link with /quote/pay instead of /quote/accept. */
+/** The storefront page that sends the customer on to pay a quote: the accept link with /quote/pay instead of /quote/accept. */
 function akrq_pay_link( int $id ): string {
 	$link = function_exists( 'akrq_quote_link' ) ? akrq_quote_link( $id ) : '';
 	return '' === $link ? '' : str_replace( '/quote/accept?', '/quote/pay?', $link );
 }
 
-// The Cashfree plugin sends the customer back with a safe redirect: allow the storefront's host.
+// The payment plugin sends the customer back with a safe redirect: allow the storefront's host.
 add_filter(
 	'allowed_redirect_hosts',
 	function ( $hosts ) {
@@ -71,35 +71,32 @@ function akrq_pay_start( WP_REST_Request $req ) {
 	}
 	try {
 		if ( function_exists( 'wc_load_cart' ) ) {
-			wc_load_cart(); // the REST request has no shop session; the Cashfree plugin needs one for its notices.
+			wc_load_cart(); // the REST request has no shop session; the payment plugin may need one for its notices.
 		}
 		$gateways = WC()->payment_gateways()->payment_gateways();
-		$gateway  = $gateways['cashfree'] ?? null;
+		$gateway  = $gateways['payeasebuzz'] ?? null;
 		if ( ! $gateway || 'yes' !== $gateway->enabled ) {
 			return new WP_REST_Response( array( 'code' => 'no_gateway' ), 503 );
 		}
-		if ( 'cashfree' !== $order->get_payment_method() ) {
+		if ( 'payeasebuzz' !== $order->get_payment_method() ) {
 			$order->set_payment_method( $gateway );
 			$order->save();
 		}
 		$res = $gateway->process_payment( $order->get_id() );
 		if ( 'success' !== ( $res['result'] ?? '' ) || empty( $res['redirect'] ) ) {
-			error_log( 'akrinity quote pay: Cashfree did not start a payment for order ' . $order->get_id() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
+			error_log( 'akrinity quote pay: Easebuzz did not start a payment for order ' . $order->get_id() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions
 			return new WP_REST_Response( array( 'code' => 'gateway_failed' ), 502 );
 		}
-		$query = array();
-		parse_str( (string) wp_parse_url( (string) $res['redirect'], PHP_URL_QUERY ), $query );
-		$session = (string) ( $query['cashfree-token'] ?? '' );
-		if ( '' === $session ) {
+		$redirect = esc_url_raw( (string) $res['redirect'] );
+		if ( 0 !== strpos( $redirect, 'https://' ) ) {
 			return new WP_REST_Response( array( 'code' => 'gateway_failed' ), 502 );
 		}
-		akr_request_log( $id, 'Payment page opened on the website (Cashfree).' );
+		akr_request_log( $id, 'Payment opened (Easebuzz).' );
 		return new WP_REST_Response(
 			array(
-				'ok'                 => true,
-				'payment_session_id' => $session,
-				'mode'               => method_exists( $gateway, 'get_environment' ) ? $gateway->get_environment() : 'sandbox',
-				'amount'             => (float) $order->get_total(),
+				'ok'       => true,
+				'redirect' => $redirect,
+				'amount'   => (float) $order->get_total(),
 			),
 			200
 		);

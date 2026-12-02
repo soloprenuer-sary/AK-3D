@@ -5,29 +5,6 @@ import Link from 'next/link';
 import { fetchQuote, startQuotePayment, type QuoteLink, type QuoteView } from '@/lib/auth-client';
 import { acceptHref, money, stageOf } from './quote-shared';
 
-interface CashfreeCheckout {
-  checkout: (o: { paymentSessionId: string; redirectTarget?: string }) => Promise<unknown>;
-}
-declare global {
-  interface Window {
-    Cashfree?: (o: { mode: string }) => CashfreeCheckout;
-  }
-}
-
-const SDK = 'https://sdk.cashfree.com/js/v3/cashfree.js';
-
-function loadSdk(): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (window.Cashfree) return resolve();
-    const s = document.createElement('script');
-    s.src = SDK;
-    s.async = true;
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error('sdk'));
-    document.head.appendChild(s);
-  });
-}
-
 type View =
   | { kind: 'loading' }
   | { kind: 'opening'; quote: QuoteView }
@@ -36,7 +13,7 @@ type View =
   | { kind: 'closed' }
   | { kind: 'error'; message: string; quote?: QuoteView };
 
-/** Opens the Cashfree checkout for an approved quote, on this website. */
+/** Sends the customer on to the Easebuzz payment for an approved quote. */
 export function QuotePay({ link }: { link: QuoteLink }) {
   const badLink = !link.ref || !link.exp || !link.token;
   const [view, setView] = useState<View>({ kind: 'loading' });
@@ -54,18 +31,7 @@ export function QuotePay({ link }: { link: QuoteLink }) {
     const pay = await startQuotePayment(link);
     if ('paid' in pay) return setView({ kind: 'paid', quote });
     if ('error' in pay) return setView({ kind: 'error', message: pay.error, quote });
-    try {
-      await loadSdk();
-      if (!window.Cashfree) throw new Error('sdk');
-      const cf = window.Cashfree({ mode: pay.mode });
-      await cf.checkout({ paymentSessionId: pay.sessionId, redirectTarget: '_self' });
-    } catch {
-      setView({
-        kind: 'error',
-        message: 'The payment window could not open. Check your connection and try again.',
-        quote,
-      });
-    }
+    window.location.assign(pay.redirect);
   }, [link]);
 
   useEffect(() => {
@@ -131,7 +97,7 @@ export function QuotePay({ link }: { link: QuoteLink }) {
         {money(view.quote.price)
           ? `You pay ${money(view.quote.price)} for quote ${view.quote.ref ?? link.ref}. `
           : ''}
-        Cashfree opens in a moment. UPI, cards and net banking work.
+        Easebuzz opens in a moment. UPI, cards and net banking work.
       </p>
       <p className="meta">If nothing happens, wait a few seconds or reload this page.</p>
     </div>

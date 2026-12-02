@@ -179,7 +179,7 @@ export function QuoteAccept({ link }: { link: QuoteLink }) {
             <Link className="btn btn-primary btn-wide" href={payLink}>
               Pay {total} securely
             </Link>
-            <p className="meta">UPI, cards and net banking, on Cashfree.</p>
+            <p className="meta">UPI, cards and net banking, on Easebuzz.</p>
           </>
         )}
 

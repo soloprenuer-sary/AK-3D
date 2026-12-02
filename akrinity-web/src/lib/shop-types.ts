@@ -29,7 +29,7 @@ export interface QuoteIn {
   address?: Partial<AddressIn>;
   /** Shipping option the customer picked. */
   rate?: string;
-  /** Payment method id: cashfree or cod. */
+  /** Payment method id: payeasebuzz or cod. */
   method?: string;
   coupon?: string;
   removeCoupon?: string;
@@ -86,7 +86,7 @@ export interface PlaceReply {
   key: string;
   number: string;
   status: string;
-  /** Where to send the customer to pay (Cashfree). Empty for cash on delivery. */
+  /** Where to send the customer to pay (Easebuzz). Empty for cash on delivery. */
   redirect: string;
 }
 
@@ -165,7 +165,7 @@ export const STATES: { code: string; name: string }[] = [
 ];
 
 export const METHOD_LABEL: Record<string, string> = {
-  cashfree: 'UPI, cards and netbanking',
+  payeasebuzz: 'UPI, cards and netbanking',
   cod: 'Cash on delivery',
 };
 

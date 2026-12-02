@@ -23,14 +23,14 @@ const BLANK = {
 };
 
 const METHOD_NOTE: Record<string, string> = {
-  cashfree: "You pay on Cashfree's secure page. Card and UPI details never touch this site.",
+  payeasebuzz: "You pay on Easebuzz's secure page. Card and UPI details never touch this site.",
   cod: 'Pay the delivery person in cash or UPI when your order arrives.',
 };
 
 /**
  * Checkout. The totals, GST (CGST and SGST inside Maharashtra, IGST for other states), shipping
  * options and payment choices all come from the store through /api/shop, so what you see is what
- * you pay. Cash on delivery is placed here; Cashfree sends you to its secure page.
+ * you pay. Cash on delivery is placed here; Easebuzz sends you to its secure page.
  */
 export function CheckoutView() {
   const cart = useCart();
@@ -187,7 +187,7 @@ export function CheckoutView() {
     }
     const { orderId, key, redirect } = r.data;
     if (redirect) {
-      // Cashfree: keep the cart until the payment is confirmed on the order page.
+      // Easebuzz: keep the cart until the payment is confirmed on the order page.
       window.location.assign(redirect);
       return;
     }
@@ -225,7 +225,7 @@ export function CheckoutView() {
     </div>
   );
 
-  const payChoices = ['cashfree', 'cod'];
+  const payChoices = ['payeasebuzz', 'cod'];
 
   return (
     <div className="cart-page">

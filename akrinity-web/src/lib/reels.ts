@@ -6,6 +6,8 @@ export interface Reel {
   url: string;
   /** A short line shown on the card. */
   caption: string;
+  /** Optional poster image under /public, e.g. /images/reels/01.jpg (a frame from the reel). */
+  poster?: string;
 }
 
 export const REELS: Reel[] = [

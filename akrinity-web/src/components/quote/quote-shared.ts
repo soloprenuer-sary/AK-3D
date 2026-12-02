@@ -95,7 +95,7 @@ export function quoteHeadline(q: QuoteView): string {
 const query = (l: { ref: string; exp: string; token: string }) =>
   new URLSearchParams({ ref: l.ref, exp: l.exp, token: l.token }).toString();
 
-/** The website's own payment page for this quote (the Cashfree checkout opens there). */
+/** The website's own payment page for this quote (it sends the customer on to the Easebuzz payment). */
 export const payHref = (l: { ref: string; exp: string; token: string }): string =>
   `/quote/pay?${query(l)}`;
 

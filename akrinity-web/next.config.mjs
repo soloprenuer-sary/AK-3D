@@ -12,21 +12,21 @@ try {
 
 /**
  * What the browser may load. Pictures come from WordPress and the Amazon picture host, the bot check
- * (Cloudflare Turnstile), the Mumbai map and the Cashfree payment checkout are the only outside scripts, frames and forms, and nothing may
+ * (Cloudflare Turnstile), the Mumbai map and the payment page (Easebuzz, reached by a normal link, not embedded) are the only outside scripts, frames and forms, and nothing may
  * frame this site. 'unsafe-inline' is there because Next.js writes small inline scripts and styles.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://sdk.cashfree.com`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${wpOrigin} https://m.media-amazon.com https://secure.gravatar.com`,
   "font-src 'self' data:",
-  `connect-src 'self' blob: data: ${wpOrigin} https://challenges.cloudflare.com https://*.cashfree.com`,
+  `connect-src 'self' blob: data: ${wpOrigin} https://challenges.cloudflare.com`,
   "worker-src 'self' blob:",
-  'frame-src https://challenges.cloudflare.com https://www.google.com https://*.cashfree.com',
+  'frame-src https://challenges.cloudflare.com https://www.google.com',
   "object-src 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://*.cashfree.com",
+  "form-action 'self'",
   "frame-ancestors 'none'",
   'upgrade-insecure-requests',
 ].join('; ');

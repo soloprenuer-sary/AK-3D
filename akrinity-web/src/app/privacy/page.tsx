@@ -64,7 +64,7 @@ const SECTIONS: LegalSection[] = [
     body: [
       'We do not sell your personal information. We share it only with the services that help us run the shop, and only what they need:',
       [
-        'Payment provider: Cashfree, to take your online payment.',
+        'Payment provider: Easebuzz, to take your online payment.',
         'Courier and shipping partners, to deliver your order (your name, address and phone number).',
         'Email service providers, to send order, account and marketing emails. If you message us on WhatsApp, WhatsApp handles that conversation.',
         'Website and hosting providers: our website is hosted by Vercel and our store data by Hostinger. Their servers may be outside India.',

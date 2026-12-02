@@ -10,7 +10,7 @@ const TRIES = 12;
 const WAIT_MS = 5000;
 
 /**
- * Where Cashfree sends the customer back. Cashfree tells WordPress about the payment itself (webhook),
+ * Where Easebuzz sends the customer back. Easebuzz tells WordPress about the payment itself (webhook),
  * so this page only reads the quote status: it checks for up to a minute for the payment to be recorded.
  */
 export function QuotePaid({ link }: { link: QuoteLink }) {
@@ -89,7 +89,7 @@ export function QuotePaid({ link }: { link: QuoteLink }) {
           : 'If you already paid, it can take a few minutes to show. We will email you a receipt. If the payment failed or you closed the page, you can pay again.'}
       </p>
       <Link className="btn btn-primary" href={pay}>
-        Pay {money(q.price)} on Cashfree
+        Pay {money(q.price)} on Easebuzz
       </Link>
     </div>
   );

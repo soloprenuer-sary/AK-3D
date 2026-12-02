@@ -937,7 +937,7 @@ async function handleQuoteView(request: Request, env: Env): Promise<Response> {
   return json({ quote });
 }
 
-/** The customer approves the quote and gives the delivery address. The reply carries the Cashfree link. */
+/** The customer approves the quote and gives the delivery address. The reply carries the payment link. */
 async function handleQuoteAccept(request: Request, env: Env): Promise<Response> {
   const body = await readJson(request);
   const link = quoteLink(body);
@@ -969,7 +969,7 @@ async function handleQuoteAccept(request: Request, env: Env): Promise<Response> 
   return json({ ok: true, pay_url: typeof q.pay_url === 'string' ? q.pay_url : '' });
 }
 
-/** Starts the Cashfree payment for an approved quote. The checkout then opens on this website. */
+/** Starts the Easebuzz payment for an approved quote and returns the address to send the customer to. */
 async function handleQuotePay(request: Request, env: Env): Promise<Response> {
   const body = await readJson(request);
   const link = quoteLink(body);
@@ -999,8 +999,8 @@ async function handleQuotePay(request: Request, env: Env): Promise<Response> {
       502,
     );
   if (r.data.status === 'paid') return json({ ok: true, paid: true });
-  const session = str(r.data.payment_session_id, 500);
-  if (!session)
+  const redirect = str(r.data.redirect, 2000);
+  if (!/^https:\/\//i.test(redirect))
     return json(
       {
         error: 'We could not open the payment page. Please try again in a minute.',
@@ -1008,11 +1008,7 @@ async function handleQuotePay(request: Request, env: Env): Promise<Response> {
       },
       502,
     );
-  return json({
-    ok: true,
-    payment_session_id: session,
-    mode: r.data.mode === 'production' ? 'production' : 'sandbox',
-  });
+  return json({ ok: true, redirect });
 }
 
 async function handleForgot(request: Request, env: Env): Promise<Response> {

@@ -56,8 +56,7 @@ interface AuthReply {
   quote?: QuoteView;
   pay_url?: string;
   paid?: boolean;
-  payment_session_id?: string;
-  mode?: 'sandbox' | 'production';
+  redirect?: string;
   quote_status?: string;
 }
 
@@ -402,7 +401,7 @@ export async function fetchQuote(
   };
 }
 
-/** Approves the quote with the delivery address. Returns the Cashfree link to pay on. */
+/** Approves the quote with the delivery address. Returns the link to pay on. */
 export async function acceptQuote(
   link: QuoteLink,
   address: QuoteAddress,
@@ -415,12 +414,12 @@ export async function acceptQuote(
   };
 }
 
-/** Asks the studio for a Cashfree payment session for the approved quote. */
+/** Asks the studio to start the Easebuzz payment for the approved quote; returns where to send the customer. */
 export async function startQuotePayment(
   link: QuoteLink,
 ): Promise<
   | { paid: true }
-  | { sessionId: string; mode: 'sandbox' | 'production' }
+  | { redirect: string }
   | { error: string; state?: string }
 > {
   const r = await call('quote-pay', { ...link });
@@ -430,7 +429,6 @@ export async function startQuotePayment(
       state: r.data.quote_status,
     };
   if (r.data.paid) return { paid: true };
-  if (!r.data.payment_session_id)
-    return { error: 'We could not open the payment page. Please try again.' };
-  return { sessionId: r.data.payment_session_id, mode: r.data.mode ?? 'sandbox' };
+  if (!r.data.redirect) return { error: 'We could not open the payment page. Please try again.' };
+  return { redirect: r.data.redirect };
 }

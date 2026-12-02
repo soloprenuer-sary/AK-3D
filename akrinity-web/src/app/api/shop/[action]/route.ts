@@ -23,7 +23,7 @@ import type {
  *
  *   POST /api/shop/quote   make the WooCommerce cart match the lines, address, shipping choice and
  *                          payment choice sent, and return the totals
- *   POST /api/shop/place   the same, then place the order (cash on delivery, or Cashfree: the reply
+ *   POST /api/shop/place   the same, then place the order (cash on delivery, or Easebuzz: the reply
  *                          carries the address to send the customer to for payment)
  *   POST /api/shop/lookup  one order by order key, or by order number plus the email or phone used
  *   POST /api/shop/request ask to cancel an order, or to return it (the studio approves; nothing is refunded here)
@@ -42,10 +42,10 @@ const MAX_BODY = 20000;
 
 /**
  * Payment ways the storefront offers, from the ENABLED_PAYMENT_METHODS setting in Vercel (comma
- * separated, for example "cod,cashfree"). Both are on by default; remove one there to hide it.
+ * separated, for example "cod,payeasebuzz"). Both are on by default; remove one there to hide it.
  */
 const enabledMethods = (): string[] =>
-  (process.env.ENABLED_PAYMENT_METHODS ?? 'cod,cashfree')
+  (process.env.ENABLED_PAYMENT_METHODS ?? 'cod,payeasebuzz')
     .split(',')
     .map((m) => m.trim().toLowerCase())
     .filter(Boolean);

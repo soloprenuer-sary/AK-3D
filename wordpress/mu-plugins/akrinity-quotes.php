@@ -240,7 +240,7 @@ Questions? Chat with us on WhatsApp: " . $wa : '' );
 				akrqt_rows_card( array( 'Your print' => $job, 'Ready in' => '' !== $lead ? $lead . ' after payment' : '', 'Pay by' => wp_date( 'j M Y', time() + 7 * DAY_IN_SECONDS ) ) ),
 				akrqt_amount_box( 'Amount due, incl. GST', $amt, '', false ),
 				akr_em_btn( 'Pay ' . $amt . ' now', $pay ),
-				'<div style="font-family:' . $c['body'] . ';font-size:13px;color:' . $c['muted'] . ';">Secure payment by Cashfree: UPI, cards and net banking. The link opens your order on our website.</div>',
+				'<div style="font-family:' . $c['body'] . ';font-size:13px;color:' . $c['muted'] . ';">Secure payment by Easebuzz: UPI, cards and net banking. The link opens your order on our website.</div>',
 				'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="' . akr_em_card_style() . '"><tr><td style="padding:12px 16px;font-family:' . $c['body'] . ';font-size:13.5px;color:' . $c['ink'] . ';"><b>Prefer to pay another way?</b> Reply to this email and we will send UPI or bank details. Once we see the payment, we mark it paid and you get a receipt.</td></tr></table>',
 			);
 			$d['help'] = 'Changed your mind? Reply before you pay and we will cancel the quote. Nothing is charged until you pay.';
