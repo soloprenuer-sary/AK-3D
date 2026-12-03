@@ -64,7 +64,7 @@ async function fitsWidth(p: Page): Promise<boolean> {
 test('1. Home page loads with the header, hero and footer', async ({ baseURL }) => {
   await page.goto(baseURL ?? '/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Akrinity home' })).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Akrinity home' })).toBeVisible();
   await expect(page.getByRole('button', { name: /^Cart,/ })).toBeVisible();
   await expect(page.locator('footer')).toBeVisible();
   expect(await fitsWidth(page), 'home page scrolls sideways').toBe(true);
